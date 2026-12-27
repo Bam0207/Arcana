@@ -1,61 +1,60 @@
-# Arcana — simple tarot website
+# ARCANA
 
-A small, responsive, dependency-free website for independently drawing three tarot cards, with shuffle/flip animations, a choice of two card appearances, interpretations, and **opt-in browser-local history/stats**.
+A black and gold tarot site. Shuffle a full 78-card deck, draw three cards, turn them over, and explore the history of each one. Plain HTML, CSS and JavaScript, with no framework, build step, login or backend.
 
-## Preview locally
+## Preview
 
-Open the folder in VS Code. Because the site uses a JavaScript module, use the **Live Server** VS Code extension (right-click `index.html` → **Open with Live Server**) or run:
+From this folder:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Then visit `http://localhost:8000`.
+Then open http://localhost:8000. Opening `index.html` directly also works, but browsers block the 3D shuffle on `file://` pages, so you will see a simple fade instead.
 
-## Publish to GitHub Pages
+## Publish
 
-1. Clone your repository: `git clone https://github.com/Bam0207/tarot.git`
-2. Copy `index.html`, `styles.css`, `app.js` and this `README.md` into the repository root.
-3. Commit and push:
-   ```bash
-   git add .
-   git commit -m "Add tarot reading site"
-   git push
-   ```
-4. On GitHub, open **Settings → Pages → Build and deployment** and select **Deploy from a branch**, branch `main`, folder `/ (root)`.
-5. Your site should appear at `https://bam0207.github.io/tarot/` once Pages finishes publishing.
+GitHub Pages serves the site as it is: **Settings > Pages > Deploy from a branch**, branch `main`, folder `/ (root)`. The address is https://bam0207.github.io/Arcana/.
 
-No npm, framework, build process, API key, database, login, or backend required.
+## Files
 
-## Features
+| File | What it does |
+| --- | --- |
+| `index.html` | The table: shuffle, draw and read |
+| `card.html`, `card.js` | A page for each card, such as `card.html#the-hermit`, and the list of all 78 |
+| `history.html` | The history of tarot |
+| `styles.css` | Design for every page |
+| `app.js` | Drawing cards, turning them, optional history |
+| `deck.js` | The 78 cards and their meanings |
+| `card-info.js` | History, symbols and quotations for the card pages |
+| `ambient.js` | Sparkles and the cut-out figures in the margins |
+| `table.js` | The shuffle, deal and flip animation (WebGL 2) |
+| `cards/` | 78 illustrations, small versions, and the card back |
+| `decks/` | The same cards in older decks |
+| `cutouts/` | Figures cut from the 1909 cards |
+| `fonts/` | Goudy Bookletter 1911 |
+| `tools/card-back.py` | Generates `cards/back.svg` |
 
-- Full 78-card tarot deck, using the same numbering convention as our earlier draws: **Magician = 1, Fool = 22, Ace of Wands = 23 … King of Pentacles = 78**.
-- Three **distinct** cards per spread, independently and uniformly drawn using `crypto.getRandomValues` and rejection sampling. Orientation (upright/reversed) drawn independently for each card.
-- Shuffle animation, sequential flip reveals, responsive design, and reduced-motion support.
-- Rider–Waite–Smith art (online) or an **original Marseille-inspired decorative layout** (not historical Marseille reproductions).
-- Short card-specific upright and reversed interpretations (the Minor Arcana texts are intentionally simple templates).
-- Optional local history in `localStorage`. Off by default. Existing saved history remains when toggled off; use Delete saved history to remove it.
-- Readings saved while history is on; counts, suit bars, most frequent cards, upright percentage, recent readings. Export JSON/CSV.
+## How a draw works
 
-## Artwork and attribution
+Three different cards are taken from all 78 with a partial Fisher-Yates shuffle, using `crypto.getRandomValues` with rejection sampling so no card is favoured. Upright or reversed is a separate even choice for each card. The animation does not affect the result.
 
-The **Rider–Waite–Smith** illustrations were drawn by **Pamela Colman Smith**, published 1909–1910. Images are loaded on demand from Wikimedia Commons using the consistent filenames in the [Rider–Waite–Smith (Geldard) 78-card set](https://commons.wikimedia.org/wiki/Category:Rider-Waite-Smith_tarot_deck_(Geldard)). These images are identified there as public-domain reproductions. Check individual file rights and jurisdiction if you adapt the project commercially.
+Cards turn on hover, tap, click, Enter or Space. With reduced motion switched on, or without WebGL 2, the site uses simple transitions.
 
-The second artwork setting is **not** a historical Tarot de Marseille scan. It uses original CSS artwork inspired by traditional woodblock/pip-style ornamentation, to provide a fast, offline visual alternative. The image and styling choices are for presentation only: they do not change which cards are drawn.
+## Exploring a card
 
-Images require an internet connection, and Commons may occasionally be slow or unavailable; text fallback remains visible. No image files are included in this repository.
+The three cards of a reading are kept in the page address (such as `#reading-12u-44r-3u`) when a visitor opens a card page, so going back shows the same reading. Nothing is stored.
 
-## Privacy and limits
+## Saved readings
 
-History is stored **only in the browser/device that made the pull**, not synced between devices. Browser storage can be erased, or unavailable in private browsing. Export JSON if you want a backup. Enabling history saves **future** draws (and you can explicitly save an already displayed one); turning history off does **not** delete prior saved data. There are no analytics or tracking requests; card images are fetched from Wikimedia Commons in RWS mode.
+Off by default. When switched on, completed readings are kept in `localStorage` under `arcana-history-v1`, the same key and format as earlier versions. Card numbers run from Magician 1 to World 21, then Fool 22, Wands 23 to 36, Cups 37 to 50, Swords 51 to 64, Pentacles 65 to 78. No tracking, and no requests to other sites.
 
-Tarot interpretations are reflective prompts, not factual predictions.
+## Credits
 
-## Project files
-
-- `index.html` — layout and controls
-- `styles.css` — design and animations
-- `app.js` — deck, draws, interpretations, history, statistics
-- `README.md` — instructions
-
-No dependencies. You can freely edit the site's original HTML/CSS/JS; original site source is available under the [MIT License](LICENSE).
+- **Illustrations:** Pamela Colman Smith, under the direction of A. E. Waite, first published by William Rider & Son in 1909. Public domain (PD-old-70) scans from [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Rider-Waite-Smith_tarot_deck_(Geldard)), obtained through [mixvlad/TarotCards](https://github.com/mixvlad/TarotCards) and resized. Copyright terms vary by country.
+- **Older decks:** public domain scans from Wikimedia Commons, by way of the same project. Visconti-Sforza (Milan, about 1450), Sola Busca (about 1491), Jacques Viéville (Paris, about 1650), a Marseille-style pack by Lequart (Paris, about 1890), Oswald Wirth (Paris, 1889), Grand Etteilla (Paris, 1880s) and Grimaud's Tarot Nouveau (Paris, 1898). Some Renaissance cards include nudity.
+- **Waite quotations:** *The Pictorial Key to the Tarot* (1910), public domain. Text from [ekelen/tarot-api](https://github.com/ekelen/tarot-api), with scanning errors corrected.
+- **Golden Dawn signs and titles:** the traditional attributions of the Hermetic Order of the Golden Dawn.
+- **History sources:** listed at the foot of `history.html`.
+- **Typeface:** Goudy Bookletter 1911 by Barry Schwartz, [SIL Open Font License](fonts/OFL.txt).
+- **Card back and code:** made for ARCANA, [MIT License](LICENSE).
