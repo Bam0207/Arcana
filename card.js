@@ -100,5 +100,5 @@
   }
   addEventListener('hashchange', route);
   route(true);
-  document.body.append(el('script', { src: 'ambient.js' }));
+  document.body.append(el('script', { src: 'ambient.js?v=2' }));
 })();

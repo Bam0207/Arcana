@@ -16,6 +16,8 @@ Then open http://localhost:8000. Opening `index.html` directly also works, but b
 
 GitHub Pages serves the site as it is: **Settings > Pages > Deploy from a branch**, branch `main`, folder `/ (root)`. The address is https://bam0207.github.io/Arcana/.
 
+When you change a `.css` or `.js` file, raise the number after `?v=` everywhere it appears in the `.html` files and `card.js`, so visitors get the new file and not a saved copy.
+
 ## Files
 
 | File | What it does |
